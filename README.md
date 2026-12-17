@@ -51,11 +51,16 @@ AndroidManifest.xml
 build.sh
 ```
 
-## 下载安装包
+## 下载
 
-已签名的 APK 在 `release/` 目录，可直接下载安装：
+`release/` 目录下可直接点击下载：
 
-- [曜璃浏览器-v1.0.0.apk](release/曜璃浏览器-v1.0.0.apk)
+| 文件 | 说明 |
+| --- | --- |
+| [曜璃浏览器-v1.0.0.apk](release/曜璃浏览器-v1.0.0.apk) | 已签名的安卓安装包 |
+| [曜璃浏览器-源码.zip](release/曜璃浏览器-源码.zip) | 完整源码压缩包 |
+
+（也可在仓库页点 Code → Download ZIP 下载源码。）
 
 ## 许可
 
