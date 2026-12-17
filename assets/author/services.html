@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-motion="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E9EDF0">
+<title>网页定制接单 — Pale Mist｜WEB COMMISSION</title>
+<meta name="description" content="Pale Mist（PM）小队承接网页定制：企业官网、产品落地页、个人作品集、活动专题页、二次元应援站、网站改版与性能优化。AI 提效，代码人手写，源码归委托方。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="网页定制接单 — Pale Mist｜WEB COMMISSION">
+<meta property="og:description" content="企业站 / 落地页 / 作品集 / 活动页 / 应援站 / 改版提速。三档报价，六步交付，图纸语言，荧光绿能量。">
+<meta property="og:locale" content="zh_CN">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Pale Mist">
+<meta name="copyright" content="© 2026 Pale Mist. All rights reserved.">
+<link rel="canonical" href="https://palemist.com/services.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230E1116'/%3E%3Crect x='6' y='6' width='52' height='52' fill='none' stroke='%23B4FF00' stroke-width='2'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='22' font-weight='700' text-anchor='middle' fill='%23B4FF00'%3EPM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=17">
+<link rel="stylesheet" href="services.css?v=2">
+<script>
+/* 早读取动效偏好，和 index.html / main.js 共用同一个 localStorage 键，避免闪动 */
+(function () {
+  try {
+    var m = localStorage.getItem('pm-motion');
+    if (m === null) m = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'on';
+    document.documentElement.setAttribute('data-motion', m === 'off' ? 'off' : 'on');
+  } catch (e) {}
+})();
+</script>
+<noscript><style>
+  /* 无 JS 时：内容必须全部可见，特效层与进度轨不出现 */
+  .reveal{opacity:1 !important;transform:none !important;filter:none !important}
+  .rail,.rail-top,.hud,.fx-noise,.fx-scan{display:none !important}
+  .flow-rail i{width:100%}
+</style></noscript>
+</head>
+<body>
+
+<!-- ============ 全局特效层（纯 CSS，受 data-motion 控制） ============ -->
+<div class="fx-noise" aria-hidden="true"></div>
+<div class="fx-scan" aria-hidden="true"></div>
+
+<!-- ============ 滚动进度：左侧能量轨 + 顶部进度条 + HUD 读数 ============ -->
+<div class="rail" aria-hidden="true">
+  <span class="rail-track" id="railTrack"><i></i></span>
+  <span class="rail-chapter" id="railChapter">01 / 09</span>
+</div>
+<div class="rail-top" aria-hidden="true"><i id="railTopFill"></i></div>
+<div class="hud" id="hud" aria-hidden="true">
+  <span>SCROLL <b id="hudPct">00%</b></span>
+  <span>CH <b id="hudCh">01</b></span>
+  <span>FX <b id="hudFx">ON</b></span>
+</div>
+
+<div class="pm-wrap">
+
+<!-- ============ 导航（与首页同构，链接回首页锚点） ============ -->
+<header class="nav" id="nav">
+  <a class="nav-brand" href="index.html#hero">
+    <span class="dot" aria-hidden="true"></span>
+    <span>PALE MIST</span>
+  </a>
+
+  <nav class="nav-links" id="navLinks" aria-label="主导航">
+    <a href="index.html#about">ABOUT</a>
+    <a href="index.html#caps">CAPS</a>
+    <a href="index.html#crew">CREW</a>
+    <a href="works.html">WORKS</a>
+    <a href="services.html" class="is-active" aria-current="page">SERVICES</a>
+    <a href="index.html#pipeline">FLOW</a>
+    <a href="index.html#idea">IDEA</a>
+    <a href="index.html#finale">JOIN</a>
+  </nav>
+
+  <div class="nav-tools">
+    <div class="lang-switch" role="group" aria-label="语言 / Language">
+      <button type="button" data-lang-btn="zh" aria-pressed="true">中文</button>
+      <button type="button" data-lang-btn="en" aria-pressed="false">English</button>
+    </div>
+    <button class="icon-btn" id="motionBtn" type="button" aria-label="切换动效">FX</button>
+    <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="drawer">≡</button>
+  </div>
+</header>
+
+<!-- ============ 01 标题区：SERVICE DESK ============ -->
+<section class="svc-hero" id="desk">
+  <div class="svc-hero-inner">
+    <div class="svc-hero-left">
+      <div class="hero-top">
+        <span>PALE MIST © 2026</span>
+        <span class="tag-lime">在接单 · 本月余 2 位</span>
+        <span>WEB COMMISSION / 2024 — 2026</span>
+      </div>
+
+      <p class="sec-idx">01 / SERVICE DESK</p>
+      <h1 class="svc-title">网页定制<br>我们接单<br><em>WEB COMMISSION</em></h1>
+
+      <p class="svc-lead">
+        除了自家的小工具，PM 小队也<b>承接网页定制</b>：企业官网、产品落地页、个人作品集、
+        活动专题页、二次元站与应援页，以及老站改版与性能提速。
+        三个人、一条管线，一次只认真做 2—4 个单子。
+      </p>
+      <p class="svc-lead svc-lead-2">
+        我们用 AI 提效——查文档、写脚手架、生成占位文案、批量裁图；
+        但<b>每一行上线的代码都是人手写的</b>：不套模板、不用建站工具、不埋加密混淆。
+        交付的时候你拿到的是能读、能改、能自己接手维护的源码。
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn btn-lime" href="#pricing">看报价 →</a>
+        <a class="btn" href="#scope">看服务范围</a>
+        <a class="btn btn-ghost" href="works.html">先看作品 ↓</a>
+      </div>
+    </div>
+
+    <aside class="svc-hero-right">
+      <div class="pipe-console">
+        <div class="pipe-console-head">
+          <span class="dotmini"></span><span>PM · COMMISSION DESK</span><b id="deskState">OPEN</b>
+        </div>
+        <pre id="deskLog"><b>[ok ]</b> 队列：2 / 4 工位，本月已排满 2 单
+<b>[ok ]</b> 最快开工：确认需求后 3 天内
+<b>[.. ]</b> 在制：品牌站 ×1（11/24 交付）
+<b>[ok ]</b> 加急通道：开放，费率 +30%
+<b>[!! ]</b> 只比价、无预算、要求「先做一版看看」的暂不接待</pre>
+      </div>
+
+      <div class="svc-facts">
+        <div class="fact"><b>2—4</b><span>同时开工 / PARALLEL</span></div>
+        <div class="fact"><b>5 天</b><span>最快交付 / FASTEST</span></div>
+        <div class="fact"><b>100%</b><span>源码移交 / SOURCE</span></div>
+        <div class="fact"><b>1 年</b><span>修改窗口 / WINDOW</span></div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="hero-ruler"><span>SERVICE DESK — 01 / 09</span></div>
+</section>
+
+<!-- ============ 本页目录 ============ -->
+<nav class="svc-toc wrap" aria-label="本页目录">
+  <a href="#scope">02 服务范围</a>
+  <a href="#pricing">03 报价方案</a>
+  <a href="#process">04 交付流程</a>
+  <a href="#stack">05 技术栈</a>
+  <a href="#deliverables">06 交付物</a>
+  <a href="#faq">07 常见问题</a>
+  <a href="#notice">08 合作须知</a>
+  <a href="#start">09 发起委托</a>
+</nav>
+
+<!-- ============ 能量字幕带 A ============ -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <div class="ticker-row">
+      <span>网页定制接单</span><i>◆</i><span>WEB COMMISSION</span><i>◆</i><span>HANDWRITTEN CODE</span><i>◆</i><span>NO TEMPLATE</span><i>◆</i><span>SOURCE INCLUDED</span><i>◆</i><span>LCP ≤ 2.0S</span><i>◆</i><span>AI ASSISTED</span><i>◆</i><span>生命不息，奋斗不止</span><i>◆</i>
+    </div>
+    <div class="ticker-row">
+      <span>网页定制接单</span><i>◆</i><span>WEB COMMISSION</span><i>◆</i><span>HANDWRITTEN CODE</span><i>◆</i><span>NO TEMPLATE</span><i>◆</i><span>SOURCE INCLUDED</span><i>◆</i><span>LCP ≤ 2.0S</span><i>◆</i><span>AI ASSISTED</span><i>◆</i><span>生命不息，奋斗不止</span><i>◆</i>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 02 服务范围 ============ -->
+<section class="wrap" id="scope">
+  <div class="sec-head">
+    <div>
+      <p class="sec-idx">02 / SCOPE</p>
+      <h2 class="sec-title">八条业务线<br><em>What We Build</em></h2>
+    </div>
+    <p class="sec-note">EIGHT CHANNELS · ONE LINE<br>EACH WITH A CLEAR<br>DELIVERABLE</p>
+  </div>
+
+  <div class="cap-list">
+    <div class="cap reveal">
+      <p class="cap-idx">S / 01</p>
+      <div>
+        <h3>企业官网</h3>
+        <p>首页 + 关于 + 产品/服务 + 案例 + 新闻 + 联系，信息架构先想清楚再画。</p>
+      </div>
+      <div>
+        <p>交付要点：多页静态站 + 后台内容维护说明 + 结构化数据，上线即可对外招商；域名、备案、邮箱解析一并协助。</p>
+      </div>
+      <div class="cap-meter">
+        <span class="num">2—4 周</span>
+        <span class="cap-track" aria-hidden="true"><i style="--w:88%"></i></span>
+      </div>
+    </div>
+
+    <div class="cap reveal">
+      <p class="cap-idx">S / 02</p>
+      <div>
+        <h3>产品落地页</h3>
+        <p>一屏一个卖点的长滚动页，从「是什么」讲到「为什么现在买」。</p>
+      </div>
+      <div>
+        <p>交付要点：卖点分区 + 信任背书 + 转化钩子 + 埋点方案建议，A/B 两版首屏，交付即可投放。</p>
+      </div>
+      <div class="cap-meter">
+        <span class="num">5—10 天</span>
+        <span class="cap-track" aria-hidden="true"><i style="--w:52%"></i></span>
+      </div>
+    </div>
+
+    <div class="cap reveal">
+      <p class="cap-idx">S / 03</p>
+      <div>
+        <h3>个人作品集</h3>
+        <p>给设计师、画师、摄影师、开发者的自立门户页，作品权重帮你重排一遍。</p>
+      </div>
+      <div>
+        <p>交付要点：移动端首屏即代表作，案例含项目说明与角色署名，支持 JSON 数据自助增删作品。</p>
+      </div>
+      <div class="cap-meter">
+        <span class="num">5—8 天</span>
+        <span class="cap-track" aria-hidden="true"><i style="--w:40%"></i></span>
+      </div>
+    </div>
+
+    <div class="cap reveal">
+      <p class="cap-idx">S / 04</p>
+      <div>
+        <h3>活动专题页</h3>
+        <p>发布会、比赛、招新、快闪——一次性页面，也要有仪式感和收尾数据。</p>
+      </div>
+      <div>
+        <p>交付要点：倒计时 + 议程 + 嘉宾 + 报名跳转一体化，一次配置多端同步，活动结束可归档为回顾页。</p>
+      </div>
+      <div class="cap-meter">
+        <span class="num">3—7 天</span>
+        <span class="cap-track" aria-hidden="true"><i style="--w:34%"></i></span>
+      </div>
+    </div>
+
+    <div class="cap reveal">
+      <p class="cap-idx">S / 05</p>
+      <div>
+        <h3>二次元站与应援页</h3>
+        <p>角色页、生贺站、CP 站、社团主页。我们本来就是这个圈子里的人。</p>
+      </div>
+      <div>
+        <p>交付要点：立绘展示 + 语音试听 + 时间轴 + 弹幕/彩蛋，懂赛璐璐配色的语言，不用你解释什么叫「出图风格」。</p>
+      </div>
+      <div class="cap-meter">
+        <span class="num">1—3 周</span>
+        <span class="cap-track" aria-hidden="true"><i style="--w:64%"></i></span>
+      </div>
+    </div>
+
+    <div class="cap reveal">
+      <p class="cap-idx">S / 06</p>
+      <div>
+        <h3>网站改版与性能优化</h3>
+        <p>老站不动内容先提速；确需重做时，保留既有 URL 与 SEO 资产。</p>
+      </div>
+      <div>
+        <p>交付要点：Lighthouse 前后对比报告 + 301 映射表 + 资源体积清单，LCP 目标 ≤ 2.0s，改完全程可回滚。</p>
+      </div>
+      <div class="cap-meter">
+        <span class="num">3—10 天</span>
+        <span class="cap-track" aria-hidden="true"><i style="--w:46%"></i></span>
+      </div>
+    </div>
+
+    <div class="cap reveal">
+      <p class="cap-idx">S / 07</p>
+      <div>
+        <h3>动效与交互定制</h3>
+        <p>滚动叙事、开场序列、光标反馈、逐字解码——动效是表达，不是装饰。</p>
+      </div>
+      <div>
+        <p>交付要点：全部动效尊重 <code>prefers-reduced-motion</code> 并提供总开关，常驻动画一律 rAF 节流，低端机不掉帧。</p>
+      </div>
+      <div class="cap-meter">
+        <span class="num">按模块</span>
+        <span class="cap-track" aria-hidden="true"><i style="--w:58%"></i></span>
+      </div>
+    </div>
+
+    <div class="cap reveal">
+      <p class="cap-idx">S / 08</p>
+      <div>
+        <h3>部署与备案协助</h3>
+        <p>做完不是终点，能稳定访问、能自己换服务器，才算交付完成。</p>
+      </div>
+      <div>
+        <p>交付要点：域名解析 + HTTPS + CDN 或对象存储托管，一页纸部署与回滚说明；国内备案出材料清单并全程陪跑。</p>
+      </div>
+      <div class="cap-meter">
+        <span class="num">1—3 天</span>
+        <span class="cap-track" aria-hidden="true"><i style="--w:22%"></i></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 报价方案 ============ -->
+<section class="wrap" id="pricing">
+  <div class="sec-head">
+    <div>
+      <p class="sec-idx">03 / PRICING</p>
+      <h2 class="sec-title">三档电量<br><em>Three Plans</em></h2>
+    </div>
+    <p class="sec-note">REFERENCE PRICE<br>FINAL QUOTE FOLLOWS<br>THE REAL BRIEF</p>
+  </div>
+
+  <div class="tier-grid">
+    <article class="tier reveal">
+      <p class="tier-idx">PLAN 01</p>
+      <h3 class="tier-name">闪电站<em>FLASH</em></h3>
+      <p class="tier-tag">单页 · 快交付 · 一把梭</p>
+      <p class="tier-price"><b>¥1,800 — 4,500</b><span>参考价，按需求浮动</span></p>
+      <ul class="tier-list">
+        <li>1 个长滚动单页（≤ 8 屏）</li>
+        <li>移动端 / 平板 / 桌面三端适配</li>
+        <li>基础 SEO：title、description、Open Graph 分享卡</li>
+        <li>静态托管部署（Netlify / Vercel / 对象存储任选）</li>
+        <li>1 轮整站内容替换 + 2 轮细节微调</li>
+        <li>上线后 7 天内小修免费</li>
+      </ul>
+      <dl class="tier-foot">
+        <div><dt>周期</dt><dd>5—10 天</dd></div>
+        <div><dt>交付物</dt><dd>源码包 + 线上地址 + 部署说明</dd></div>
+        <div><dt>适合</dt><dd>活动页、个人作品集、生日应援、单一产品说明</dd></div>
+      </dl>
+    </article>
+
+    <article class="tier is-mid reveal">
+      <span class="tier-badge">最常见</span>
+      <p class="tier-idx">PLAN 02</p>
+      <h3 class="tier-name">品牌站<em>BRAND</em></h3>
+      <p class="tier-tag">多页 + 内容能自己维护</p>
+      <p class="tier-price"><b>¥6,000 — 15,000</b><span>参考价，按需求浮动</span></p>
+      <ul class="tier-list">
+        <li>5—10 个页面，含信息架构与低保真原型</li>
+        <li>视觉方向 2 版可选，定稿后出组件规范</li>
+        <li>数据驱动内容层：作品/新闻/产品改 JSON 或 Markdown 即可</li>
+        <li>性能基线：LCP ≤ 2.0s、CLS ≤ 0.05、图片全部压缩与懒加载</li>
+        <li>SEO：sitemap、robots、结构化数据、301 映射</li>
+        <li>动效：进场、滚动、悬停反馈，含总开关与减弱动效降级</li>
+        <li>上线后 30 天保修 + 3 次内容微调</li>
+      </ul>
+      <dl class="tier-foot">
+        <div><dt>周期</dt><dd>2—4 周</dd></div>
+        <div><dt>交付物</dt><dd>Git 仓库 + 部署说明 + 内容维护说明 + 性能报告</dd></div>
+        <div><dt>适合</dt><dd>中小企业官网、工作室站、产品官网、社团主页</dd></div>
+      </dl>
+    </article>
+
+    <article class="tier reveal">
+      <p class="tier-idx">PLAN 03</p>
+      <h3 class="tier-name">全案定制<em>FLAGSHIP</em></h3>
+      <p class="tier-tag">设计系统 + 动效 + 后端对接</p>
+      <p class="tier-price"><b>¥24,000 起</b><span>常见落点 ¥24,000 — 80,000，按需求浮动</span></p>
+      <ul class="tier-list">
+        <li>品牌级设计系统：色板、字阶、间距、图标、组件清单一次交付</li>
+        <li>定制动效与滚动叙事，含开场序列与关键帧分镜稿</li>
+        <li>后端 / 接口对接：CMS、表单服务、登录态、支付前置资料准备</li>
+        <li>多语言与地区版本（hreflang、分套内容）</li>
+        <li>压测与可访问性审计：多端兼容清单 + 键盘操作全流程走查</li>
+        <li>专属协作：周会进度 + 预览站随时可看 + 需求变更影响表</li>
+        <li>上线后一年内 4 次修改窗口（每次 ≤ 0.5 人日）</li>
+      </ul>
+      <dl class="tier-foot">
+        <div><dt>周期</dt><dd>6—12 周</dd></div>
+        <div><dt>交付物</dt><dd>源码 + 设计系统文档 + 接口说明 + 部署/回滚手册 + 验收报告</dd></div>
+        <div><dt>适合</dt><dd>品牌升级、发布会主站、要长期演进的产品官网</dd></div>
+      </dl>
+    </article>
+  </div>
+
+  <div class="price-note reveal">
+    <div>
+      <p class="mono-lbl">共同条款 / SAME TERMS</p>
+      <ul class="plain-list">
+        <li>三档都含：<b>人手写的源码</b>、响应式适配、性能与 SEO 基线、部署上线、内容维护说明。</li>
+        <li>付款方式：确认需求后付 <b>40%</b> 定金开工，预览站验收通过付尾款后正式上线。</li>
+        <li>修改次数按档位计，超出部分按 <b>¥400 / 人时</b> 计，动手前先报价、先确认。</li>
+        <li>素材（文案、图片、Logo、字体授权）由委托方提供；需要我们代写代找，单独计价。</li>
+      </ul>
+    </div>
+    <div>
+      <p class="mono-lbl">不含 / NOT INCLUDED</p>
+      <p class="price-ex">报价均<b>不含第三方服务费</b>：域名、服务器 / CDN / 对象存储套餐、商用字体授权、图库与版权素材、短信与邮件推送、第三方 SaaS 订阅、统计与广告平台费用、以及备案接入商可能收取的服务费。这类支出我们只代填、不赚差价，明细全列在报价单里。</p>
+      <p class="price-ex">另：加急单（正常工期压到一半以内）加收 <b>30%</b>；跨时区驻场、线下拍摄、长期代运营不在承接范围内。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 能量字幕带 B（深底 · 反向） ============ -->
+<div class="ticker ticker-dark" data-dir="rev" aria-hidden="true">
+  <div class="ticker-track">
+    <div class="ticker-row">
+      <span>需求沟通</span><i>▲</i><span>结构与原型</span><i>▲</i><span>视觉方向</span><i>▲</i><span>开发实现</span><i>▲</i><span>联调与压测</span><i>▲</i><span>上线与维护</span><i>▲</i><span>SIX STATIONS</span><i>▲</i>
+    </div>
+    <div class="ticker-row">
+      <span>需求沟通</span><i>▲</i><span>结构与原型</span><i>▲</i><span>视觉方向</span><i>▲</i><span>开发实现</span><i>▲</i><span>联调与压测</span><i>▲</i><span>上线与维护</span><i>▲</i><span>SIX STATIONS</span><i>▲</i>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 04 交付流程 ============ -->
+<section class="wrap" id="process">
+  <div class="sec-head">
+    <div>
+      <p class="sec-idx">04 / PROCESS</p>
+      <h2 class="sec-title">六步通电<br><em>Six Stations</em></h2>
+    </div>
+    <p class="sec-note">ONE LINE · SIX STATIONS<br>EVERY STATION SHIPS<br>A THING YOU CAN SEE</p>
+  </div>
+
+  <div class="flow reveal" id="flow">
+    <div class="flow-rail" aria-hidden="true"><i></i></div>
+    <ol class="flow-steps">
+      <li class="flow-step">
+        <span class="flow-node" aria-hidden="true"></span>
+        <p class="flow-idx">STATION 01 · 10%</p>
+        <h3>需求沟通</h3>
+        <p>把「我想做个网站」翻译成一张能签字的清单：目标、页面、内容来源、必做与不做、预算区间。</p>
+        <p class="flow-out"><b>产出</b>需求清单 / 报价与工期确认单</p>
+        <span class="flow-bar" aria-hidden="true"><i style="--w:10%"></i></span>
+      </li>
+      <li class="flow-step">
+        <span class="flow-node" aria-hidden="true"></span>
+        <p class="flow-idx">STATION 02 · 15%</p>
+        <h3>结构与原型</h3>
+        <p>站点地图 + 每页的信息顺序 + 低保真线框。结构错了，视觉再漂亮也救不回来。</p>
+        <p class="flow-out"><b>产出</b>站点地图 / 低保真线框 / 文案槽位表</p>
+        <span class="flow-bar" aria-hidden="true"><i style="--w:15%"></i></span>
+      </li>
+      <li class="flow-step">
+        <span class="flow-node" aria-hidden="true"></span>
+        <p class="flow-idx">STATION 03 · 20%</p>
+        <h3>视觉方向</h3>
+        <p>两版关键页样张（含移动端）供你选，定稿后锁色板、字阶、间距、组件与图片语言。</p>
+        <p class="flow-out"><b>产出</b>2 版方向样张 / 定稿视觉规范</p>
+        <span class="flow-bar" aria-hidden="true"><i style="--w:20%"></i></span>
+      </li>
+      <li class="flow-step">
+        <span class="flow-node" aria-hidden="true"></span>
+        <p class="flow-idx">STATION 04 · 35%</p>
+        <h3>开发实现</h3>
+        <p>语义化 HTML + CSS + 人手写的 JS，接上预览站，做完一块推一块，你随时能点开看。</p>
+        <p class="flow-out"><b>产出</b>可访问的预览站 / 每周进度纪要</p>
+        <span class="flow-bar" aria-hidden="true"><i style="--w:35%"></i></span>
+      </li>
+      <li class="flow-step">
+        <span class="flow-node" aria-hidden="true"></span>
+        <p class="flow-idx">STATION 05 · 12%</p>
+        <h3>联调与压测</h3>
+        <p>真机走查（iOS / Android / 微信内置浏览器）、性能与可访问性审计、表单与接口联调、问题清单逐条修。</p>
+        <p class="flow-out"><b>产出</b>性能报告 / 兼容清单 / 修单记录</p>
+        <span class="flow-bar" aria-hidden="true"><i style="--w:12%"></i></span>
+      </li>
+      <li class="flow-step">
+        <span class="flow-node" aria-hidden="true"></span>
+        <p class="flow-idx">STATION 06 · 8%</p>
+        <h3>上线与维护</h3>
+        <p>切正式域名、配 HTTPS 与缓存、交接账号密钥，留下能自己执行的部署与维护文档。</p>
+        <p class="flow-out"><b>产出</b>正式站点 / 部署与回滚说明 / 修改窗口</p>
+        <span class="flow-bar" aria-hidden="true"><i style="--w:8%"></i></span>
+      </li>
+    </ol>
+  </div>
+
+  <p class="flow-tip">
+    时间占比按人日折算，闪电站会压缩 02、03 两步；任何一步卡住超过 3 天，我们会主动说明卡在哪、需要什么，而不是沉默拖延。
+  </p>
+</section>
+
+<!-- ============ 05 技术栈 ============ -->
+<section class="wrap" id="stack">
+  <div class="sec-head">
+    <div>
+      <p class="sec-idx">05 / STACK</p>
+      <h2 class="sec-title">写清楚<br><em>The Tools</em></h2>
+    </div>
+    <p class="sec-note">PLAIN HTML · CSS · JS<br>NO HEAVY FRAMEWORK<br>UNLESS IT EARNS IT</p>
+  </div>
+
+  <div class="spec">
+    <div class="spec-row reveal">
+      <p class="spec-lbl">静态与托管<br>STATIC</p>
+      <div class="spec-val">
+        <p class="spec-txt">默认纯静态：语义化 HTML + CSS + 原生 JS，无框架、无构建步骤，任何服务器都能跑，也随时能从我们的仓库迁走。</p>
+        <div class="chips">
+          <span>HTML5</span><span>CSS3</span><span>Vanilla JS</span><span>Astro</span><span>Vite</span><span>Netlify</span><span>Vercel</span><span>Cloudflare Pages</span><span>腾讯云 COS + CDN</span><span>阿里云 OSS</span><span>Nginx</span><span>GitHub Pages</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="spec-row reveal">
+      <p class="spec-lbl">数据与内容<br>CONTENT</p>
+      <div class="spec-val">
+        <p class="spec-txt">内容与展示分离：能自助改的绝不留给我们手动改代码。轻则 JSON / Markdown 数据层，重则接无头 CMS。</p>
+        <div class="chips">
+          <span>JSON 数据驱动</span><span>Markdown + front-matter</span><span>无头 CMS</span><span>Supabase</span><span>LeanCloud</span><span>第三方表单服务</span><span>RSS / 图集自动生成</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="spec-row reveal">
+      <p class="spec-lbl">动效与交互<br>MOTION</p>
+      <div class="spec-val">
+        <p class="spec-txt">动效为叙事服务，优先用 CSS 与 IntersectionObserver；需要粒子、射线、光斑才上 Canvas 2D，并且一律 rAF 节流、可总开关。</p>
+        <div class="chips">
+          <span>CSS @keyframes</span><span>IntersectionObserver</span><span>Canvas 2D</span><span>SVG 描边</span><span>逐字解码标题</span><span>滚动进度轨</span><span>pointer 光斑</span><span>prefers-reduced-motion</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="spec-row reveal">
+      <p class="spec-lbl">字体与视觉<br>TYPE</p>
+      <div class="spec-val">
+        <p class="spec-txt">中文字体子集化或走系统栈，绝不整包引入几 MB 的字重；商用字体只提供采购建议与替代方案，不代下载盗版。</p>
+        <div class="chips">
+          <span>Google Fonts 子集</span><span>font-display: swap</span><span>系统字体栈兜底</span><span>WebP / AVIF</span><span>SVG 图标内联</span><span>clamp() 流式排版</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="sub-h">性能指标目标 / PERFORMANCE BUDGET</h3>
+  <ul class="readouts" aria-label="性能指标目标">
+    <li><span>LCP（P75 移动 4G）</span><b>≤ 2.0s</b></li>
+    <li><span>CLS</span><b>≤ 0.05</b></li>
+    <li><span>INP</span><b>≤ 180ms</b></li>
+    <li><span>TTFB</span><b>≤ 600ms</b></li>
+    <li><span>首屏 JS（gzip）</span><b>≤ 60KB</b></li>
+    <li><span>整页体积</span><b>≤ 1.5MB</b></li>
+    <li><span>Lighthouse 四项</span><b>≥ 90</b></li>
+    <li><span>阻塞渲染的第三方</span><b>0</b></li>
+  </ul>
+
+  <div class="stack-two">
+    <div class="stack-card reveal">
+      <p class="mono-lbl">可访问性 / A11Y</p>
+      <ul class="plain-list">
+        <li>语义标签与地标：header / nav / main / section / footer 完整</li>
+        <li>键盘可完成全部操作，焦点环不隐藏、不反色失效</li>
+        <li>正文对比度 ≥ 4.5:1，大字号 ≥ 3:1（AA）</li>
+        <li>装饰元素一律 <code>aria-hidden</code>，图标按钮配 <code>aria-label</code></li>
+        <li><code>prefers-reduced-motion</code> 与页内 FX 开关双重降级</li>
+        <li>图片全部有实际意义导向的 alt，不用空 alt 糊弄</li>
+      </ul>
+    </div>
+    <div class="stack-card reveal">
+      <p class="mono-lbl">SEO 与分享 / DISCOVER</p>
+      <ul class="plain-list">
+        <li>每页唯一 title + description，中文关键词自然覆盖</li>
+        <li>canonical、sitemap.xml、robots.txt 一并生成</li>
+        <li>Open Graph 分享卡（含配图尺寸规范，微信 / X / 微博实测）</li>
+        <li>结构化数据：Organization、WebSite、BreadcrumbList、Product</li>
+        <li>改版项目提供 301 映射表与 404 页面方案</li>
+        <li>多语言时配 hreflang 与分套内容目录</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 交付物清单 ============ -->
+<section class="wrap" id="deliverables">
+  <div class="sec-head">
+    <div>
+      <p class="sec-idx">06 / DELIVERABLES</p>
+      <h2 class="sec-title">你会拿到<br><em>What You Get</em></h2>
+    </div>
+    <p class="sec-note">NOT SCREENSHOTS<br>NO LOCKED BUILDER<br>REAL FILES · REAL KEYS</p>
+  </div>
+
+  <ol class="dl-list">
+    <li class="dl-item reveal">
+      <p class="dl-idx">D / 01</p>
+      <h3>源码</h3>
+      <p>完整 Git 仓库（含提交历史与分支说明）或 zip 全量包。代码不加密、不混淆、不留后门，第三方依赖与各自的开源许可证列成一张清单。尾款结清后源码版权归委托方。</p>
+    </li>
+    <li class="dl-item reveal">
+      <p class="dl-idx">D / 02</p>
+      <h3>部署说明</h3>
+      <p>一页纸可照做的部署手册：域名解析记录怎么填、证书怎么签、静态资源放哪、构建命令（若有）怎么跑、环境变量有哪些、改完怎么发。按我们这页做，换个人也能把你的站发上去。</p>
+    </li>
+    <li class="dl-item reveal">
+      <p class="dl-idx">D / 03</p>
+      <h3>内容维护说明</h3>
+      <p>哪些字段你可以自己改、在哪个文件或后台改、图片推荐尺寸与命名规范、改完要不要重新发布、最常见的三个误操作长什么样。附带一次 30 分钟的屏幕共享教学。</p>
+    </li>
+    <li class="dl-item reveal">
+      <p class="dl-idx">D / 04</p>
+      <h3>备份与回滚</h3>
+      <p>上线当天打一次完整快照，之后每次改动前先打版本标签；任意一版可独立部署。30 天内可一键回到上一版，超出期限我们仍保留历史标签，按次协助恢复。</p>
+    </li>
+    <li class="dl-item reveal">
+      <p class="dl-idx">D / 05</p>
+      <h3>一年内的修改窗口</h3>
+      <p>全案定制：上线后 12 个月内 <b>4 次</b>修改窗口，每次不超过 0.5 人日，限内容替换与样式微调；品牌站：30 天保修 + 3 次微调；闪电站：7 天内小修。新页面、新功能、新动效属新增需求，另行报价。</p>
+    </li>
+    <li class="dl-item reveal">
+      <p class="dl-idx">D / 06</p>
+      <h3>验收与账号移交</h3>
+      <p>按需求清单逐项打勾的验收表；域名、托管、统计、CMS 等账号密钥当面移交，并给出「移交后请立刻改密码」的清单。我们不代持任何账号，不留私有后台。</p>
+    </li>
+    <li class="dl-item reveal">
+      <p class="dl-idx">D / 07</p>
+      <h3>数据与报告</h3>
+      <p>Lighthouse 前后对比报告、真机兼容清单、可访问性走查记录、301 映射表（改版项目）、统计与埋点接入说明。数字不漂亮也会照实贴上来。</p>
+    </li>
+  </ol>
+</section>
+
+<!-- ============ 07 常见问题 ============ -->
+<section class="wrap" id="faq">
+  <div class="sec-head">
+    <div>
+      <p class="sec-idx">07 / FAQ</p>
+      <h2 class="sec-title">先问清楚<br><em>Ask First</em></h2>
+    </div>
+    <p class="sec-note">NO SURPRISES<br>ON THE INVOICE<br>EVERYTHING WRITTEN DOWN</p>
+  </div>
+
+  <div class="qa-list">
+    <details class="qa">
+      <summary><span class="qa-idx">Q1</span><span class="qa-q">一个站一般要多久能交付？</span><i class="qa-mark" aria-hidden="true"></i></summary>
+      <div class="qa-a">
+        <p>闪电站 5—10 天，品牌站 2—4 周，全案定制 6—12 周。这是<b>我们人手写完</b>的时间，不含你方素材与反馈的等待——按经验，卡进度的九成是「等文案」「等 Logo」「等领导确认」。我们在开工第一天就给出一张反向时间表：哪天要什么，写得很具体。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary><span class="qa-idx">Q2</span><span class="qa-q">报价里包含设计吗？还是只写代码？</span><i class="qa-mark" aria-hidden="true"></i></summary>
+      <div class="qa-a">
+        <p>包含。三档都从视觉方向开始：闪电站给 1 版方向，品牌站与全案给 2 版方向样张（含移动端），定稿后才进入实现。如果你有现成的 VI 或设计师交付稿，我们按稿实现并做一轮「网页可行性体检」，能省一笔方向探索的费用。</p>
+        <p>不含的是：原创插画、3D 建模、商业摄影、真人配音。这些我们能找人、能对接，但会明确标成第三方费用。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary><span class="qa-idx">Q3</span><span class="qa-q">我已经有网站了，能只改版 / 只提速吗？</span><i class="qa-mark" aria-hidden="true"></i></summary>
+      <div class="qa-a">
+        <p>可以，而且这类单子我们很愿意接。第一步是先出一份体检报告：体积构成、阻塞请求、图片格式、可访问性问题、SEO 缺失项、以及「哪些能原地改、哪些必须重做」。轻则只做性能与结构调整（3—10 天），重则逐页迁移，迁完保留旧 URL 结构并配好 301，收录不会掉。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary><span class="qa-idx">Q4</span><span class="qa-q">域名和备案谁去办？</span><i class="qa-mark" aria-hidden="true"></i></summary>
+      <div class="qa-a">
+        <p>主体永远是<b>你</b>：域名注册在委托方名下，备案以委托方主体提交，账号密码由你保管。我们做的是出材料清单、填表、陪着你走完初审与核验，以及服务器接入商的关联操作。备案本身不收我们费用；接入商若有服务费，实报实销。</p>
+        <p>如果只做国内可访问的静态站又暂时来不及备案，我们会先给方案（境外托管 + 国内可达性说明）并告知其中的稳定性风险，不劝你赌。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary><span class="qa-idx">Q5</span><span class="qa-q">源码归谁？以后一定要找你们维护吗？</span><i class="qa-mark" aria-hidden="true"></i></summary>
+      <div class="qa-a">
+        <p>尾款结清后，源码版权归委托方，我们只在作品集与团队站展示（不希望公开会先问，你说不展就不展）。我们不用封闭建站工具，不存在「只有我们能动」的锁定。交接文档写完，你的下一个开发者或外包团队能直接接手。</p>
+        <p>约定窗口内的小修是免费的；窗口之后你想继续找我们，按年付维护包或按次结算都可以，两种都不强制。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary><span class="qa-idx">Q6</span><span class="qa-q">上线后维护怎么收费？</span><i class="qa-mark" aria-hidden="true"></i></summary>
+      <div class="qa-a">
+        <p>三档可选：<b>按需</b>（¥400 / 人时，提前一天说）、<b>季度包</b>（¥1,200 / 季，含 4 次内容更新 + 依赖与安全巡检）、<b>年度包</b>（¥4,800 / 年，含 12 次更新 + 2 次小改版 + 故障优先响应）。纯静态站通常一年也用不到 2 次，所以我们不会劝你买年包。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary><span class="qa-idx">Q7</span><span class="qa-q">能接急单吗？活动就在下周三。</span><i class="qa-mark" aria-hidden="true"></i></summary>
+      <div class="qa-a">
+        <p>能，但有边界。闪电站最快可以压到 <b>3 天</b>（内容你全给齐、方向一版定稿、动效只做基础进场），加收 30% 加急费。全案定制<b>不接受</b>加急——那种「五天做完别人两个月」的结果，通常是把一个不能改的烂摊子交到你手上，我们不做。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary><span class="qa-idx">Q8</span><span class="qa-q">你们会用 AI 做网站吗？会不会生成一堆套模板？</span><i class="qa-mark" aria-hidden="true"></i></summary>
+      <div class="qa-a">
+        <p>会用，但只用在能省你钱的地方：查 API 写法、生成重复结构的骨架、批量压缩与改名素材、初稿文案做参照。上线的 HTML/CSS/JS 是我们一行行手打并逐条自查的，所以你能看到语义结构、能改、不会牵一处崩全站。<b>不交模板站、不交生成器导出、不交 WordPress 换肤。</b>验收时你可以随机挑一段代码问「为什么这么写」，我们答不上来算交付失败。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary><span class="qa-idx">Q9</span><span class="qa-q">流程怎么开始？需要先做什么？</span><i class="qa-mark" aria-hidden="true"></i></summary>
+      <div class="qa-a">
+        <p>不用准备文档，直接进 QQ 群 <b>1060858099</b>（加群备注「Pale Mist」）说三句话就够：这个站给谁看、有几屏内容、预算区间和上线时间。我们会在当天回一份粗报价与工期区间；你觉得合理，再花 20 分钟语音把需求清单钉死，然后付定金开工。本页不填表、不收集任何信息。</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ============ 08 合作须知（深色） ============ -->
+<section class="manifesto" id="notice">
+  <div class="manifesto-inner">
+    <p class="sec-idx">08 / NOTICE — 合作须知</p>
+
+    <p class="manifesto-big">有些单子<br>我们<span class="grad">不接</span></p>
+
+    <div class="notice-grid">
+      <div>
+        <p class="mono-lbl">不接受 / WE DECLINE</p>
+        <ul class="manifesto-list">
+          <li class="reveal"><b>NO 01</b><span>灰产、博彩、荐股引流、医疗与理财的夸大宣传，以及一切「先上再说」的擦边站。</span></li>
+          <li class="reveal"><b>NO 02</b><span>仿冒品牌官网、山寨店铺、冒用他人商标 / 立绘 / 声线的项目，包括「只是长得像」的那种。</span></li>
+          <li class="reveal"><b>NO 03</b><span>需要收集他人隐私、爬取个人信息、无授权做用户画像或通讯录式功能的系统。</span></li>
+          <li class="reveal"><b>NO 04</b><span>政治造谣、血腥色情、仇恨与人身攻击内容，以及针对具体个人的挂人页。</span></li>
+          <li class="reveal"><b>NO 05</b><span>承诺「保证百度第一」「保证日活」「保证过审」这类我们做不到的效果对赌。</span></li>
+          <li class="reveal"><b>NO 06</b><span>无预算比稿、要求先免费做一版看看、以及拿三家报价压到一家的活儿。</span></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="mono-lbl">合作条款要点 / TERMS</p>
+        <ul class="manifesto-list">
+          <li class="reveal"><b>01</b><span>一份需求清单胜过十句「差不多就行」：清单定稿前开工的部分，不计入违约。</span></li>
+          <li class="reveal"><b>02</b><span>付款：定金 40% 开工，预览站验收通过付尾款后上线。尾款未清不进正式域名。</span></li>
+          <li class="reveal"><b>03</b><span>需求变更超过原清单 <span class="ring">20%</span> 时，我们出影响表：加多少钱、延几天，你决定要不要做。</span></li>
+          <li class="reveal"><b>04</b><span>反馈请在 <span class="ring ring-2">48 小时</span>内集中给。零散改十次，比一次改十处贵得多，也慢得多。</span></li>
+          <li class="reveal"><b>05</b><span>素材版权由委托方保证；被投诉侵权时我们配合下架并按证据处理，不承担连带责任。</span></li>
+          <li class="reveal"><b>06</b><span>雾再厚，也挡不住往前走的人。生命不息，奋斗不止 —— 接了单，我们就是这么干活的。</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 09 发起委托 ============ -->
+<section class="wrap" id="start">
+  <div class="sec-head">
+    <div>
+      <p class="sec-idx" data-scramble>09 / START</p>
+      <h2 class="sec-title">开口就行<br><em>Say The Word</em></h2>
+    </div>
+    <p class="sec-note" data-scramble>NO FORM · NO INPUT<br>ONE SENTENCE IN THE GROUP<br>WE ANSWER FAST</p>
+  </div>
+
+  <div class="finale-grid">
+    <div class="finale-left reveal">
+      <p class="finale-kicker">MOTTO / 队训</p>
+      <p class="finale-motto">生命不息<br>奋斗不止</p>
+      <p class="finale-body">
+        这一页不填表、不留手机号、不收集任何信息。
+        想委托一个网页，直接进 QQ 群说一句：给谁看、几屏内容、什么时候要、预算大概多少。
+        当天给粗报价与工期区间；聊得拢，再花 20 分钟语音把需求清单钉死。
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-lime" href="index.html#finale">回首页找我们 →</a>
+        <a class="btn" href="works.html">先看作品</a>
+      </div>
+      <p class="finale-meta">QQ GROUP · 1060858099 / 加群备注「Pale Mist」/ 群内直接 @ 我们仨</p>
+    </div>
+
+    <div class="finale-right">
+      <ul class="readouts" aria-label="接单读数">
+        <li><span>队名 / CREW</span><b>PALE MIST</b></li>
+        <li><span>简称 / SHORT</span><b>P.M</b></li>
+        <li><span>成员 / MEMBERS</span><b>P.M · ABL · XIAOJIA</b></li>
+        <li><span>本月余位 / SLOTS</span><b>2 / 4</b></li>
+        <li><span>最快开工 / START</span><b>3 DAYS</b></li>
+        <li><span>状态 / STATUS</span><b class="ok">接单中<i class="ok-dot" aria-hidden="true"></i></b></li>
+      </ul>
+
+      <div class="start-card reveal">
+        <p class="mono-lbl">说这三句就够 / THREE LINES</p>
+        <ol class="plain-list num">
+          <li>这个站给谁看，希望他看完做什么（联系、下单、报名、还是只是记住你）。</li>
+          <li>有多少内容：几个页面、几张图、多少条案例，有没有现成文案。</li>
+          <li>上线时间和预算区间 —— 预算不用精确，有个区间我们才好说实话。</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 页脚 ============ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <p class="footer-call">Let's build<br>your <span class="grad">web</span><br>page.</p>
+      <a class="footer-mail" href="https://qm.qq.com/q/8yJpo8ibrW" target="_blank" rel="noopener">QQ · 1060858099</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>站点 / SITE</h4>
+      <a href="index.html">首页</a>
+      <a href="works.html">作品</a>
+      <a href="services.html" aria-current="page">网页接单</a>
+      <a href="index.html#about">关于</a>
+      <a href="index.html#crew">成员</a>
+      <a href="index.html#pipeline">管线</a>
+      <a href="index.html#finale">同频</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>法律 / LEGAL</h4>
+      <a href="index.html#privacy">隐私政策</a>
+      <a href="index.html#terms">用户协议</a>
+      <a href="index.html#disclaimer">免责声明</a>
+      <a href="index.html#cookies">Cookie 政策</a>
+      <a href="index.html#sitemap">网站地图</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>PALE MIST © <span id="year">2026</span> — 保留所有权利</span>
+    <nav class="footer-legal" aria-label="法律信息">
+      <a href="index.html#privacy">隐私政策</a>
+      <a href="index.html#terms">用户协议</a>
+      <a href="index.html#disclaimer">免责声明</a>
+      <a href="index.html#cookies">Cookie 政策</a>
+      <a href="index.html#sitemap">网站地图</a>
+    </nav>
+  </div>
+</footer>
+
+</div><!-- /pm-wrap -->
+
+<!-- ============ 移动端抽屉 ============ -->
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-mask" data-drawer-close></div>
+  <div class="drawer-panel" role="dialog" aria-label="菜单">
+    <div class="drawer-head">
+      <span>PALE MIST</span>
+      <button class="icon-btn" type="button" data-drawer-close aria-label="关闭">✕</button>
+    </div>
+    <nav class="drawer-links">
+      <a href="#desk">接单台</a>
+      <a href="#scope">服务范围</a>
+      <a href="#pricing">报价方案</a>
+      <a href="#process">交付流程</a>
+      <a href="#stack">技术栈</a>
+      <a href="#deliverables">交付物</a>
+      <a href="#faq">常见问题</a>
+      <a href="#notice">合作须知</a>
+      <a href="works.html">作品</a>
+      <a href="index.html#finale">同频 · 加入</a>
+      <a href="index.html#privacy">隐私政策</a>
+    </nav>
+    <div class="lang-switch is-compact" role="group" aria-label="语言 / Language">
+      <button type="button" data-lang-btn="zh" aria-pressed="true">中文</button>
+      <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+    </div>
+    <p class="drawer-foot">薄雾之下，创意生长。</p>
+  </div>
+</div>
+
+<script src="i18n.js?v=2"></script>
+<script src="i18n-services.js?v=3"></script>
+<script src="animations.js?v=5"></script>
+<script src="services.js?v=2"></script>
+</body>
+</html>

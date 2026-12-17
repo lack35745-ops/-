@@ -1,0 +1,449 @@
+/* =========================================================
+   Pale Mist · 作品档案库 works.css
+   只在 works.html 生效；沿用 style.css 的 token 与蓝图纸语言
+   ========================================================= */
+
+/* ---------------- 标题区 ---------------- */
+.aw-hero{
+  position:relative; overflow:hidden;
+  padding-inline:var(--pad);
+}
+.aw-hero::before{
+  /* 蓝图坐标刻度：右上角一组淡线，纯 CSS */
+  content:""; position:absolute; pointer-events:none;
+  right:0; top:0; width:min(46vw,520px); height:100%;
+  background-image:
+    repeating-linear-gradient(to right, rgba(173,185,196,.5) 0 1px, transparent 1px 40px),
+    repeating-linear-gradient(to bottom, rgba(173,185,196,.35) 0 1px, transparent 1px 40px);
+  -webkit-mask-image:linear-gradient(200deg, rgba(0,0,0,.5), transparent 62%);
+  mask-image:linear-gradient(200deg, rgba(0,0,0,.5), transparent 62%);
+  opacity:.5;
+}
+.aw-hero-inner{
+  position:relative; z-index:1;
+  max-width:1280px; margin-inline:auto; padding-bottom:clamp(10px,2vw,22px);
+}
+.aw-hero .sec-head{border-bottom:var(--line-strong)}
+.aw-hero .sec-title{margin-top:12px}
+.aw-hero .sec-title em{color:var(--dim)}
+
+.aw-lead{
+  max-width:820px;
+  padding:clamp(20px,3vw,30px) 0 clamp(18px,2.4vw,26px);
+  border-bottom:var(--line);
+  font-size:clamp(14.5px,1.6vw,17px); line-height:2; color:var(--ink-2);
+}
+.aw-lead b{
+  font-weight:600; color:var(--ink);
+  background:var(--lime); padding:0 .12em; color:var(--lime-ink);
+}
+
+.aw-hero-meta{
+  list-style:none; display:grid; grid-template-columns:repeat(4,1fr);
+  gap:1px; background:var(--grid-strong);
+  border-block:var(--line-strong);
+}
+.aw-hero-meta li{
+  background:var(--paper); padding:14px 16px;
+  display:flex; flex-direction:column; gap:6px;
+  transition:background .25s var(--ease);
+}
+.aw-hero-meta li:hover{background:var(--white)}
+.aw-hero-meta span{
+  font-family:var(--mono); font-size:9.5px; letter-spacing:.2em;
+  text-transform:uppercase; color:var(--dim);
+}
+.aw-hero-meta b{
+  font-family:var(--mono); font-size:12.5px; font-weight:700;
+  letter-spacing:.04em; color:var(--ink); word-break:break-word;
+}
+
+/* ---------------- 统计条 ---------------- */
+.aw-stats{
+  display:grid; grid-template-columns:repeat(4,1fr);
+  gap:1px; background:var(--grid-strong);
+  border:var(--line-strong);
+  margin-top:clamp(34px,5vw,58px);
+}
+.aw-stat{
+  position:relative; background:var(--paper);
+  padding:clamp(16px,2.4vw,24px);
+  display:flex; flex-direction:column; gap:8px;
+  min-height:132px;
+  transition:background .25s var(--ease), transform .25s var(--ease), box-shadow .25s var(--ease);
+}
+.aw-stat:hover{background:var(--white); transform:translate(-2px,-2px); box-shadow:4px 4px 0 var(--ink)}
+.aw-stat-lbl{
+  font-family:var(--mono); font-size:10px; letter-spacing:.2em;
+  text-transform:uppercase; color:var(--dim);
+}
+.aw-stat b{
+  font-family:var(--mono); font-weight:700; line-height:1;
+  font-size:clamp(30px,4.4vw,46px); letter-spacing:-.03em;
+  font-variant-numeric:tabular-nums; color:var(--ink);
+}
+.aw-stat b i{font-style:normal}
+.aw-stat p{
+  margin-top:auto; font-size:12px; line-height:1.7; color:var(--ink-2);
+}
+/* 荧光能量角标 */
+.aw-stat::before{
+  content:""; position:absolute; left:0; bottom:0; width:34px; height:4px;
+  background:var(--lime); box-shadow:0 0 10px rgba(180,255,0,.6);
+  transition:width .35s var(--ease);
+}
+.aw-stat:hover::before{width:100%}
+.aw-stat::after{
+  content:""; position:absolute; inset:0; pointer-events:none; z-index:2;
+  background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),
+    rgba(180,255,0,.18), rgba(180,255,0,0) 62%);
+  opacity:0; transition:opacity .35s var(--ease);
+}
+.aw-stat:hover::after{opacity:1}
+
+.aw-stats-note{
+  margin:12px 0 clamp(26px,4vw,42px);
+  font-size:10.5px; letter-spacing:.14em; line-height:1.9;
+  color:var(--dim); text-transform:uppercase;
+  border-top:1px dashed var(--grid-strong); padding-top:10px;
+}
+
+/* ---------------- 筛选状态行 ---------------- */
+.aw-status{
+  margin-top:16px; padding:9px 12px;
+  border:1px dashed var(--grid-strong); background:rgba(255,255,255,.62);
+  font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-2);
+}
+.aw-nojs{
+  display:none; margin:18px 0; padding:14px 16px;
+  border:1.5px solid var(--ink); background:var(--white);
+  box-shadow:5px 5px 0 rgba(14,17,22,.16);
+  font-size:13.5px; line-height:1.8;
+}
+
+/* ---------------- 卡片：编号 / 技术要点 / 缩略图 ---------------- */
+.aw-work{gap:0}
+.aw-no{
+  position:absolute; left:0; bottom:0; z-index:3;
+  font-family:var(--mono); font-size:10px; font-weight:700;
+  letter-spacing:.16em; color:var(--lime-ink);
+  background:var(--lime); padding:4px 9px;
+}
+.aw-work:hover .aw-no{background:var(--white); color:var(--ink)}
+
+.aw-tech{
+  list-style:none; display:flex; flex-wrap:wrap; gap:6px;
+  padding:0 16px 16px; margin-top:auto;
+}
+.aw-tech li{
+  font-family:var(--mono); font-size:10px; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--ink-2);
+  border:1px solid var(--grid-strong); background:var(--paper);
+  padding:3px 8px; transition:all .22s var(--ease);
+}
+.aw-work:hover .aw-tech li{border-color:var(--ink); color:var(--ink); background:var(--white)}
+
+/* 描边高亮：hover / focus 才出现，无常驻动画 */
+.aw-work{border-color:var(--grid-strong)}
+.aw-work:hover,.aw-work:focus-visible{
+  border-color:var(--ink);
+  box-shadow:6px 6px 0 var(--ink), inset 0 0 0 1px var(--lime);
+}
+.aw-work:focus-visible{outline:2px solid var(--lime); outline-offset:3px}
+.aw-work:hover{transform:translate(-3px,-3px)}
+
+/* ---------------- 缩略图：纯 CSS 几何（对应首页 Canvas 抽象图） ---------------- */
+.aw-art{
+  position:absolute; inset:0; overflow:hidden;
+  background-color:var(--ink);
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,.055) 1px, transparent 1px),
+    linear-gradient(160deg, #141A24, #0E1116 70%);
+  background-size:26px 26px, 26px 26px, 100% 100%;
+  transition:transform .7s var(--ease);
+}
+.aw-work:hover .aw-art{transform:scale(1.04)}
+.aw-art i{position:absolute; display:block}
+
+/* a0：大药丸 + 圆 */
+.aw-art.a0 i:nth-child(1){
+  left:12%; top:32%; width:60%; height:36%; border-radius:999px;
+  background:linear-gradient(105deg, var(--t1), rgba(255,255,255,.86));
+}
+.aw-art.a0 i:nth-child(2){
+  left:70%; top:37%; width:26%; aspect-ratio:1; border-radius:50%; background:var(--t2);
+}
+.aw-art.a0 i:nth-child(3){
+  left:15%; top:44%; width:26%; height:12%; background:rgba(14,17,22,.82);
+}
+
+/* a1：圆角方块阵列 */
+.aw-art.a1 i:nth-child(1),.aw-art.a1 i:nth-child(2),.aw-art.a1 i:nth-child(3){
+  top:33%; width:24%; aspect-ratio:1; border-radius:24%;
+  background:linear-gradient(135deg, var(--t1), var(--t2));
+}
+.aw-art.a1 i:nth-child(1){left:8%}
+.aw-art.a1 i:nth-child(2){left:38%; opacity:.82}
+.aw-art.a1 i:nth-child(3){left:68%; opacity:.62}
+
+/* a2：同心弧 / 波形 */
+.aw-art.a2 i{
+  left:50%; top:112%; width:70%; aspect-ratio:1;
+  transform:translate(-50%,-50%); border-radius:50%;
+  border:2px solid var(--t1); opacity:.9;
+}
+.aw-art.a2 i:nth-child(2){width:48%; border-color:var(--t2)}
+.aw-art.a2 i:nth-child(3){width:26%; border-color:var(--t1); opacity:.6}
+
+/* a3：斜条纹 + 光斑 */
+.aw-art.a3 i:nth-child(1){
+  inset:0; opacity:.3;
+  background:repeating-linear-gradient(115deg, var(--t1) 0 9px, transparent 9px 26px);
+}
+.aw-art.a3 i:nth-child(2){
+  inset:0; opacity:.55; mix-blend-mode:screen;
+  background:radial-gradient(circle at 58% 48%, var(--t2), transparent 62%);
+}
+.aw-art.a3 i:nth-child(3){
+  inset:0; opacity:.5;
+  background:linear-gradient(200deg, transparent 42%, rgba(0,217,255,.28));
+}
+
+/* 四角十字准星 */
+.aw-art::after{
+  content:""; position:absolute; inset:0; pointer-events:none; opacity:.4;
+  background-image:
+    linear-gradient(rgba(255,255,255,.5) 0 0),
+    linear-gradient(rgba(255,255,255,.5) 0 0);
+  background-repeat:no-repeat;
+  background-position:10px 12px, calc(100% - 10px) calc(100% - 12px);
+  background-size:10px 1px, 10px 1px;
+}
+
+/* ---------------- 制作手记 ---------------- */
+.aw-notes{
+  display:grid; grid-template-columns:1fr 1fr; gap:1px;
+  background:var(--grid-strong);
+  border-bottom:var(--line-strong);
+}
+.aw-note{
+  position:relative; background:var(--paper);
+  padding:clamp(20px,3vw,34px) clamp(18px,2.4vw,30px);
+  transition:background .3s var(--ease);
+}
+.aw-note:hover{background:var(--white)}
+.aw-note::after{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),
+    rgba(180,255,0,.14), rgba(180,255,0,0) 60%);
+  opacity:0; transition:opacity .35s var(--ease);
+}
+.aw-note:hover::after{opacity:1}
+.aw-note-idx{
+  font-family:var(--mono); font-size:10px; letter-spacing:.24em;
+  text-transform:uppercase; color:var(--dim);
+}
+.aw-note h3{
+  font-family:var(--mono); font-size:clamp(15px,1.9vw,18px); font-weight:700;
+  letter-spacing:.02em; margin:10px 0 12px; color:var(--ink);
+}
+.aw-note h3::before{
+  content:""; display:inline-block; width:8px; height:8px; margin-right:10px;
+  background:var(--lime); box-shadow:0 0 0 1px var(--lime-ink); vertical-align:middle;
+}
+.aw-note p{
+  position:relative; z-index:1;
+  font-size:14px; line-height:2; color:var(--ink-2);
+}
+.aw-note b{font-weight:600; color:var(--ink); background:rgba(180,255,0,.55); padding:0 .1em}
+
+/* ---------------- 能力矩阵 ---------------- */
+.aw-tablewrap{
+  overflow-x:auto; overscroll-behavior-x:contain;
+  -webkit-overflow-scrolling:touch;
+  border:var(--line-strong); background:var(--white);
+  margin:clamp(22px,3vw,34px) 0 clamp(30px,5vw,52px);
+  box-shadow:7px 7px 0 rgba(14,17,22,.10);
+}
+.aw-matrix{width:100%; border-collapse:collapse; min-width:720px; text-align:left}
+.aw-cap{
+  caption-side:top; text-align:left;
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.18em;
+  text-transform:uppercase; color:var(--dim);
+  padding:12px 14px; border-bottom:1px solid var(--grid);
+  background:var(--paper);
+}
+.aw-matrix thead th{
+  background:var(--ink); color:var(--white); font-weight:400;
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.16em;
+  text-transform:uppercase; padding:11px 14px; white-space:nowrap;
+}
+.aw-matrix tbody th{
+  text-align:left; vertical-align:top; padding:16px 14px;
+  border-bottom:1px solid var(--grid); background:var(--paper);
+  font-weight:400; white-space:nowrap;
+}
+.aw-matrix tbody td{
+  padding:16px 14px; border-bottom:1px solid var(--grid);
+  vertical-align:top; font-size:13px; line-height:1.85; color:var(--ink-2);
+}
+.aw-matrix tbody tr:last-child th,.aw-matrix tbody tr:last-child td{border-bottom:none}
+.aw-matrix tbody tr{transition:background .25s var(--ease)}
+.aw-matrix tbody tr:hover th,.aw-matrix tbody tr:hover td{background:rgba(180,255,0,.10)}
+.aw-line{
+  display:inline-block; font-family:var(--mono); font-size:11.5px; font-weight:700;
+  letter-spacing:.1em; text-transform:uppercase; color:var(--ink);
+  border:1.5px solid var(--ink); padding:4px 9px; background:var(--white);
+}
+.aw-ref{
+  font-family:var(--mono); font-size:11.5px; letter-spacing:.08em;
+  color:var(--ink); white-space:nowrap; font-variant-numeric:tabular-nums;
+}
+
+/* ---------------- 结尾 CTA ---------------- */
+.aw-cta{
+  display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+  gap:1px; background:var(--grid-strong);
+  border-block:var(--line-strong);
+}
+.aw-cta-left,.aw-cta-right{background:var(--paper); padding:clamp(22px,3.4vw,40px)}
+.aw-cta-lead{font-size:15px; line-height:2; color:var(--ink-2); max-width:52ch}
+.aw-cta .hero-actions{margin-top:clamp(20px,3vw,30px)}
+.aw-cta-right{background:var(--ink); color:var(--white)}
+.aw-cta-right .mono-lbl{color:rgba(255,255,255,.55)}
+.aw-qq{
+  font-family:var(--display); font-size:clamp(30px,5.6vw,54px);
+  line-height:1; letter-spacing:.01em; margin:12px 0 14px;
+  color:var(--lime); word-break:break-all;
+}
+.aw-cta-meta{
+  font-family:var(--mono); font-size:11px; line-height:1.9;
+  letter-spacing:.06em; color:rgba(255,255,255,.6);
+  border-top:1px dashed rgba(255,255,255,.24); padding-top:12px;
+}
+
+/* ---------------- 详情面板 ---------------- */
+.aw-modal{position:fixed; inset:0; z-index:9000; display:flex; align-items:center; justify-content:center; padding:22px}
+.aw-modal[hidden]{display:none}
+.aw-mask{
+  position:absolute; inset:0; border:0; cursor:pointer;
+  background:rgba(14,17,22,.55);
+  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+  opacity:0; transition:opacity .3s var(--ease);
+}
+.aw-modal.is-on .aw-mask{opacity:1}
+.aw-panel{
+  position:relative; width:min(860px,100%);
+  max-height:min(88vh,940px); display:flex; flex-direction:column;
+  background:var(--paper-2); border:1.5px solid var(--ink);
+  box-shadow:10px 10px 0 rgba(14,17,22,.9);
+  opacity:0; transform:translateY(22px);
+  transition:opacity .3s var(--ease), transform .42s var(--ease);
+  overflow:hidden;
+}
+.aw-modal.is-on .aw-panel{opacity:1; transform:none}
+.aw-dlg-head{
+  display:flex; align-items:flex-start; justify-content:space-between; gap:16px;
+  padding:18px 22px 14px; border-bottom:1.5px solid var(--ink); background:var(--paper);
+}
+.aw-dlg-kicker{
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.22em;
+  text-transform:uppercase; color:var(--dim); margin-bottom:6px;
+}
+.aw-dlg-title{
+  font-family:var(--mono); font-weight:700; font-size:clamp(17px,2.4vw,23px);
+  letter-spacing:.02em; line-height:1.3; color:var(--ink);
+}
+.aw-dlg-body{
+  padding:16px 22px 8px; overflow-y:auto; overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+}
+.aw-dlg-body::-webkit-scrollbar{width:9px}
+.aw-dlg-body::-webkit-scrollbar-track{background:var(--paper)}
+.aw-dlg-body::-webkit-scrollbar-thumb{background:var(--grid-strong)}
+.aw-dlg-strip{display:flex; flex-wrap:wrap; gap:7px; align-items:center}
+.aw-dlg-chip{
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--ink-2);
+  border:1px solid var(--grid-strong); background:var(--white); padding:4px 9px;
+}
+.aw-dlg-desc{
+  margin:12px 0 4px; font-size:14px; line-height:1.9; color:var(--ink);
+  border-left:3px solid var(--lime); padding-left:12px;
+}
+.aw-dlg-sec{padding:16px 0; border-top:1px solid var(--grid)}
+.aw-dlg-h{
+  font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:.18em;
+  text-transform:uppercase; color:var(--ink); margin-bottom:10px;
+  padding-left:14px; position:relative;
+}
+.aw-dlg-h::before{
+  content:""; position:absolute; left:0; top:.28em; width:6px; height:6px;
+  background:var(--lime); box-shadow:0 0 0 1px var(--lime-ink);
+}
+.aw-dlg-p{font-size:14px; line-height:1.95; color:var(--ink-2)}
+.aw-dlg-ul{list-style:none; display:grid; gap:8px}
+.aw-dlg-ul li{
+  position:relative; padding-left:18px;
+  font-size:13.5px; line-height:1.85; color:var(--ink-2);
+}
+.aw-dlg-ul li::before{
+  content:"—"; position:absolute; left:0; color:var(--dim); font-family:var(--mono);
+}
+.aw-dlg-tip{
+  margin:6px 0 10px; padding:11px 13px;
+  background:var(--ink); color:var(--white);
+  font-family:var(--mono); font-size:11px; letter-spacing:.06em; line-height:1.85;
+}
+.aw-dlg-foot{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  flex-wrap:wrap; padding:13px 22px 16px; border-top:var(--line); background:var(--paper);
+}
+.aw-dlg-foot>span{
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--dim); flex:1 1 200px;
+}
+.aw-nav-btn{
+  font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:.12em;
+  text-transform:uppercase; padding:10px 14px;
+  border:1.5px solid var(--ink); background:var(--white);
+  transition:all .2s var(--ease);
+}
+.aw-nav-btn:hover{background:var(--ink); color:var(--white)}
+.aw-nav-btn.is-off,.aw-nav-btn:disabled{opacity:.34; pointer-events:none}
+.aw-ok{padding:10px 18px; font-size:11px}
+
+/* ---------------- 响应式 ---------------- */
+@media (max-width:1080px){
+  .aw-stats{grid-template-columns:1fr 1fr}
+  .aw-hero-meta{grid-template-columns:1fr 1fr}
+  .aw-cta{grid-template-columns:1fr}
+}
+@media (max-width:860px){
+  .aw-notes{grid-template-columns:1fr}
+  .aw-hero .sec-title{font-size:clamp(28px,8vw,42px)}
+}
+@media (max-width:600px){
+  .aw-stats{grid-template-columns:1fr}
+  .aw-stat{min-height:0}
+  .aw-hero-meta{grid-template-columns:1fr}
+  .aw-hero-meta b{font-size:11.5px}
+  .aw-lead{font-size:14px; line-height:1.95}
+  .aw-modal{padding:10px; align-items:flex-end}
+  .aw-panel{max-height:92vh; box-shadow:0 -6px 0 rgba(14,17,22,.9)}
+  .aw-dlg-head{padding:14px 15px 12px}
+  .aw-dlg-body{padding:14px 15px 6px}
+  .aw-dlg-foot{padding:12px 15px 14px}
+  .aw-ok{width:100%}
+}
+
+/* ---------------- 降级：减弱动效 / FX 关闭 ---------------- */
+@media (prefers-reduced-motion:reduce){
+  .aw-art,.aw-stat,.aw-work,.aw-note{transition:none}
+}
+html[data-motion="off"] .aw-art,
+html[data-motion="off"] .aw-panel,
+html[data-motion="off"] .aw-mask{transition:none}
+html[data-motion="off"] .aw-work:hover{transform:none}
+html[data-motion="off"] .aw-stat:hover{transform:none}

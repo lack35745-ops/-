@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-motion="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E9EDF0">
+<title>作品档案库 — Pale Mist / FULL SPECTRUM</title>
+<meta name="description" content="Pale Mist 作品档案库：收录从 0 到 1 亲手做出来的安卓应用、AI 应用、AI 绘画、AI 视频、AI 音乐与网页，每条都有来历。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="作品档案库 — Pale Mist / FULL SPECTRUM">
+<meta property="og:description" content="从 0 到 1 亲手做出来的东西：安卓应用、AI 绘图、AI 视频、AI 音乐、网页。每条都有来历。">
+<meta property="og:locale" content="zh_CN">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Pale Mist">
+<meta name="copyright" content="© 2026 Pale Mist. All rights reserved.">
+<link rel="canonical" href="https://palemist.com/works.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230E1116'/%3E%3Crect x='6' y='6' width='52' height='52' fill='none' stroke='%23B4FF00' stroke-width='2'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='22' font-weight='700' text-anchor='middle' fill='%23B4FF00'%3EPM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=17">
+<link rel="stylesheet" href="works.css?v=2">
+<noscript><style>
+  /* 无 JS：内容不靠动画放行 */
+  .reveal{opacity:1!important;transform:none!important;filter:none!important}
+  .fx-noise,.fx-scan,.fx-cursor,.rail,.rail-top,.hud,.aw-art{display:none!important}
+  .aw-nojs{display:block!important}
+  .aw-grid-off .works-grid{display:block}
+</style></noscript>
+</head>
+<body>
+
+<!-- ============ 全局特效层：噪点 / 扫描线 / 自定义光标 ============ -->
+<div class="fx-noise" aria-hidden="true"></div>
+<div class="fx-scan" aria-hidden="true"></div>
+<div class="fx-cursor" id="fxCursor" aria-hidden="true"><i></i></div>
+
+<!-- ============ 滚动能量轨 + HUD 读数 ============ -->
+<div class="rail" aria-hidden="true">
+  <span class="rail-track"><i id="railFill"></i></span>
+  <span class="rail-chapter" id="railChapter">01 / 06</span>
+</div>
+<div class="rail-top" aria-hidden="true"><i id="railTopFill"></i></div>
+<div class="hud" id="hud" aria-hidden="true">
+  <span>SCROLL <b id="hudPct">00%</b></span>
+  <span>CH <b id="hudCh">01</b></span>
+  <span>FX <b id="hudFx">ON</b></span>
+</div>
+
+<div class="pm-wrap">
+
+<!-- ============ 导航（与首页一致，锚点指向首页） ============ -->
+<header class="nav" id="nav">
+  <a class="nav-brand" href="index.html#hero">
+    <span class="dot" aria-hidden="true"></span>
+    <span>PALE MIST</span>
+  </a>
+
+  <nav class="nav-links" id="navLinks" aria-label="主导航">
+    <a href="index.html#about">ABOUT</a>
+    <a href="index.html#caps">CAPS</a>
+    <a href="index.html#crew">CREW</a>
+    <a href="works.html" class="is-active" aria-current="page">WORKS</a>
+    <a href="index.html#pipeline">FLOW</a>
+    <a href="index.html#idea">IDEA</a>
+    <a href="index.html#finale">JOIN</a>
+  </nav>
+
+  <div class="nav-tools">
+    <div class="lang-switch" role="group" aria-label="语言 / Language">
+      <button type="button" data-lang-btn="zh" aria-pressed="true">中文</button>
+      <button type="button" data-lang-btn="en" aria-pressed="false">English</button>
+    </div>
+    <button class="icon-btn" id="motionBtn" type="button" aria-label="切换动效">FX</button>
+    <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="drawer">≡</button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ 标题区 ============ -->
+  <section class="aw-hero" id="archive">
+    <div class="aw-hero-inner">
+      <div class="sec-head aw-head">
+        <div>
+          <p class="sec-idx">ARCHIVE / 全部作品</p>
+          <h1 class="sec-title">作品档案库<br><em>Full Spectrum</em></h1>
+        </div>
+        <p class="sec-note">11 RECORDS · 6 BANDS<br>ANDROID · AI · WEB<br>EVERY ENTRY HAS A STORY</p>
+      </div>
+
+      <p class="aw-lead reveal">
+        这里收录我们<b>从 0 到 1 亲手做出来的东西</b>：安卓应用、AI 应用、AI 绘图、AI 视频、AI 音乐、网页。
+        一条档案不是截图，是一段来历——为什么要做、中间踩了什么、最后交出去的是什么。
+        列表与首页《作品光谱》同源，点任意一张卡片可展开它的完整档案。
+      </p>
+
+      <ul class="aw-hero-meta" aria-label="档案库读数">
+        <li><span>CREW</span><b>P.M / ABL / XIAOJIA</b></li>
+        <li><span>MOTTO</span><b>生命不息，奋斗不止</b></li>
+        <li><span>QQ GROUP</span><b>1060858099</b></li>
+        <li><span>UPDATED</span><b>2026-11-18</b></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 顶部统计条 ============ -->
+  <section class="wrap" id="stats" aria-label="档案统计">
+    <div class="aw-stats reveal" id="awStats">
+      <div class="aw-stat">
+        <span class="aw-stat-lbl">TOTAL / 作品总数</span>
+        <b><i data-count="11" data-pad="2">11</i></b>
+        <p>8 条首发产品 + 3 条网页 / 定制案例</p>
+      </div>
+      <div class="aw-stat">
+        <span class="aw-stat-lbl">BANDS / 分类数</span>
+        <b><i data-count="6" data-pad="2">06</i></b>
+        <p>APP · AI 应用 · 绘画 · 视频 · 音乐 · 网页</p>
+      </div>
+      <div class="aw-stat">
+        <span class="aw-stat-lbl">SHIPPED / 累计出货</span>
+        <b><i data-count="9" data-pad="2">09</i></b>
+        <p>与首页读数一致：成品交付 9 次</p>
+      </div>
+      <div class="aw-stat">
+        <span class="aw-stat-lbl">REACH / 覆盖渠道</span>
+        <b><i data-count="6" data-pad="2">06</i></b>
+        <p id="awChannels">—</p>
+      </div>
+    </div>
+    <p class="aw-stats-note mono">
+      数据来源：首页 WORKS 档案 + 团队交付记录 · 与 index.html 的 READOUTS 同步 · 档案逐条追加，不做删除
+    </p>
+  </section>
+
+  <!-- ============ 档案网格 + 筛选 ============ -->
+  <section class="wrap aw-grid-off" id="grid">
+    <div class="sec-head">
+      <div>
+        <p class="sec-idx">01 / CATALOGUE</p>
+        <h2 class="sec-title lr-root">按色段取用<br><em>Pick A Band</em></h2>
+      </div>
+      <p class="sec-note">FILTER IS SAVED<br>LOCAL IN YOUR BROWSER<br>ONE CLICK BACK TO ALL</p>
+    </div>
+
+    <div class="filter-bar" role="tablist" aria-label="作品分类筛选">
+      <button class="filter is-active" data-filter="all" type="button" role="tab" aria-selected="true">ALL</button>
+      <button class="filter" data-filter="app" type="button" role="tab" aria-selected="false">APP</button>
+      <button class="filter" data-filter="ai" type="button" role="tab" aria-selected="false">AI 应用</button>
+      <button class="filter" data-filter="draw" type="button" role="tab" aria-selected="false">AI 绘画</button>
+      <button class="filter" data-filter="video" type="button" role="tab" aria-selected="false">AI 视频</button>
+      <button class="filter" data-filter="music" type="button" role="tab" aria-selected="false">AI 音乐</button>
+      <button class="filter" data-filter="web" type="button" role="tab" aria-selected="false">网页</button>
+    </div>
+
+    <p class="aw-status mono" id="awStatus" role="status" aria-live="polite">载入中…</p>
+
+    <noscript class="aw-nojs">档案列表需要 JavaScript 渲染。你也可以直接加 QQ 群 1060858099 索要作品清单。</noscript>
+
+    <div class="works-grid" id="worksGrid"></div>
+  </section>
+
+  <!-- ============ 能量字幕带 ============ -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <div class="ticker-row">
+        <span>生命不息，奋斗不止</span><i>◆</i><span>11 ARCHIVES</span><i>◆</i><span>SIX BANDS</span><i>◆</i><span>OFFLINE FIRST</span><i>◆</i><span>PROMPT VERSIONING</span><i>◆</i><span>HAND RETOUCH</span><i>◆</i><span>SHIP IT</span><i>◆</i><span>EST. 2024</span><i>◆</i>
+      </div>
+      <div class="ticker-row">
+        <span>生命不息，奋斗不止</span><i>◆</i><span>11 ARCHIVES</span><i>◆</i><span>SIX BANDS</span><i>◆</i><span>OFFLINE FIRST</span><i>◆</i><span>PROMPT VERSIONING</span><i>◆</i><span>HAND RETOUCH</span><i>◆</i><span>SHIP IT</span><i>◆</i><span>EST. 2024</span><i>◆</i>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 制作手记 ============ -->
+  <section class="wrap" id="notes">
+    <div class="sec-head">
+      <div>
+        <p class="sec-idx">02 / FIELD NOTES</p>
+          <h2 class="sec-title lr-root">制作手记<br><em>How We Work</em></h2>
+      </div>
+      <p class="sec-note">NO MAGIC · NO LUCK<br>VERSIONS, PASSES, BUDGETS<br>AND A FALLBACK</p>
+    </div>
+
+    <div class="aw-notes">
+      <article class="aw-note reveal">
+        <p class="aw-note-idx">NOTE 01</p>
+        <h3>提示词要当代码管</h3>
+        <p>
+          早期最吃亏的地方是提示词散落在聊天记录里：同一句「赛璐璐 + 逆光」被三个人改出五个版本，
+          谁也不知道哪一版出过什么。后来我们把它当代码管——拆成<b>角色 / 风格 / 约束</b>三段，
+          每段单独存版本号，出图结果和版本绑定回写。改一句话也要留 diff，
+          好样本沉进模板库，坏样本记下失败原因。做久了才发现，这套东西省下的是重画一整个下午的成本。
+        </p>
+      </article>
+
+      <article class="aw-note reveal">
+        <p class="aw-note-idx">NOTE 02</p>
+        <h3>批量之后必须人手精修</h3>
+        <p>
+          一次任务出 128 张候选不难，难的是从里面挑出能交付的那一张。
+          我们的固定流程是：批量生成 → 人工挑片 → 局部重绘补穿帮 → Photoshop 修描边、光影与色温。
+          主视觉 A-005 定稿 12 版，EP 的人声修了 14 版。单张惊艳不稀奇，
+          能把第 1 张和第 128 张的质量差距压到肉眼看不出来，才叫可以接单的能力。
+        </p>
+      </article>
+
+      <article class="aw-note reveal">
+        <p class="aw-note-idx">NOTE 03</p>
+        <h3>性能与包体是设计问题</h3>
+        <p>
+          记账 App 的图表我们没有引库，直接用 Canvas 画——因为一个图表库会带来体积、样式打架和一处打不开的风险。
+          最后包体压在 8 MB 以内，冷启动中端机实测 480 ms。这套习惯也带进了网页：
+          这个档案库没有任何外部图片、没有框架，缩略图全部用 CSS 渐变与几何形状画出来，
+          三个新文件加起来不到 40 KB。包体小不是洁癖，是用户下载的那一秒和弱网里还能不能用。
+        </p>
+      </article>
+
+      <article class="aw-note reveal">
+        <p class="aw-note-idx">NOTE 04</p>
+        <h3>降级方案先于特效</h3>
+        <p>
+          动效再多，也要先想清楚「它关掉的时候页面还成不成」。
+          系统里打开减弱动效，本页所有入场动画自动关闭；导航栏的 FX 按钮能一键停掉全站特效，
+          这个偏好存在本地，下次进来还是这个样子；完全禁用 JavaScript 时，档案区给出可读的提示而不是白屏。
+          卡片键盘可达、按 Enter 或空格就能看详情——特效是加分项，能用是及格线。
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ 能力矩阵 ============ -->
+  <section class="wrap" id="matrix">
+    <div class="sec-head">
+      <div>
+        <p class="sec-idx">03 / MATRIX</p>
+        <h2 class="sec-title lr-root">能力矩阵<br><em>Six Lines</em></h2>
+      </div>
+      <p class="sec-note">ROWS ARE ABILITIES<br>COLUMNS ARE TOOLS<br>AND WHAT CAME OUT</p>
+    </div>
+
+    <div class="aw-tablewrap reveal">
+      <table class="aw-matrix">
+        <caption class="aw-cap">六条产线 · 工具与产出示例（代表档案编号见末列）</caption>
+        <thead>
+          <tr>
+            <th scope="col">能力 / LINE</th>
+            <th scope="col">工具与做法 / TOOLING</th>
+            <th scope="col">典型产出 / OUTPUT</th>
+            <th scope="col">代表档案 / REF</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><span class="aw-line">安卓开发</span></th>
+            <td>Kotlin · Jetpack Compose · Room · Coroutines · R8 与资源压缩 · 手写 Canvas 图表</td>
+            <td>离线可用的记账 App、团队创作工具箱、签名 AAB 与上架材料</td>
+            <td class="aw-ref">A-001 / A-002</td>
+          </tr>
+          <tr>
+            <th scope="row"><span class="aw-line">前端</span></th>
+            <td>原生 HTML/CSS/JS · CSS 变量与 Grid · SVG 几何 · Canvas 2D · 零框架零外链</td>
+            <td>品牌官网、在线画集、单页落地页，整站体积控制在 200 KB 级</td>
+            <td class="aw-ref">A-009 / A-010 / A-011</td>
+          </tr>
+          <tr>
+            <th scope="row"><span class="aw-line">动效</span></th>
+            <td>自研 PMAnim 动效库 · IntersectionObserver · passive + rAF 节流 · keyframes 与 transform</td>
+            <td>射线粒子场、逐行擦出标题、滚动能量轨与电量计，全部可一键关闭</td>
+            <td class="aw-ref">A-009</td>
+          </tr>
+          <tr>
+            <th scope="row"><span class="aw-line">AI 绘图</span></th>
+            <td>ComfyUI 工作流 · ControlNet 锁形 · 角色一致性参考 · 局部重绘 · Photoshop 精修</td>
+            <td>画集主视觉、角色三视图与表情集、封面与周边延展裁切</td>
+            <td class="aw-ref">A-004 / A-005</td>
+          </tr>
+          <tr>
+            <th scope="row"><span class="aw-line">AI 视频</span></th>
+            <td>图生视频 + 首尾帧控制 · 分镜先行 · 达芬奇调色 · 分层混音 · 批量字幕模板</td>
+            <td>30 秒概念短片、数字人口播与直播高光切片、竖版短视频产出</td>
+            <td class="aw-ref">A-006 / A-007</td>
+          </tr>
+          <tr>
+            <th scope="row"><span class="aw-line">AI 音频</span></th>
+            <td>声线模型合成 + 逐句人工修音 · DAW 编曲 · 分轨混音 · 母带响度对齐</td>
+            <td>角色 EP 三首原创曲、口播配音、可交付分轨与母带</td>
+            <td class="aw-ref">A-008</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ 结尾 CTA ============ -->
+  <section class="wrap" id="cta">
+    <div class="sec-head">
+      <div>
+        <p class="sec-idx">04 / NEXT</p>
+        <h2 class="sec-title lr-root">想看哪一个<br><em>Talk To Us</em></h2>
+      </div>
+      <p class="sec-note">NO FORM · NO INPUT<br>ONE LINE IN THE GROUP<br>WE ANSWER FAST</p>
+    </div>
+
+    <div class="aw-cta reveal">
+      <div class="aw-cta-left">
+        <p class="aw-cta-lead">
+          档案里的每一条都能细聊：为什么做、怎么做、哪里还能做得更好。
+          接单、合作、进队，直接进群说一句就行；想看服务与报价，走服务分支页。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-lime" href="services.html">要看我们接不接单 →</a>
+          <a class="btn btn-ghost" href="index.html#finale">回首页</a>
+        </div>
+      </div>
+      <div class="aw-cta-right">
+        <p class="mono-lbl">QQ GROUP / 群号（纯文本，不收集信息）</p>
+        <p class="aw-qq">1060858099</p>
+        <p class="aw-cta-meta">加群备注「Pale Mist」 · 说清想要哪条档案编号<br>成员：P.M（创意与算法） / Abl（视觉与生成） / Xiaojia（影像与声音）</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ 页脚 ============ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <p class="footer-call">Let's create<br>something<br><span class="grad">extraordinary.</span></p>
+      <a class="footer-mail" href="https://qm.qq.com/q/8yJpo8ibrW" target="_blank" rel="noopener">QQ · 1060858099</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>站点 / SITE</h4>
+      <a href="index.html">首页 / HOME</a>
+      <a href="services.html">服务 / SERVICES</a>
+      <a href="works.html" aria-current="page">作品档案库 / WORKS</a>
+      <a href="index.html#about">关于</a>
+      <a href="index.html#crew">成员</a>
+      <a href="index.html#pipeline">管线</a>
+      <a href="index.html#finale">同频</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>法律 / LEGAL</h4>
+      <a href="index.html#privacy">隐私政策</a>
+      <a href="index.html#terms">用户协议</a>
+      <a href="index.html#disclaimer">免责声明</a>
+      <a href="index.html#cookies">Cookie 政策</a>
+      <a href="index.html#sitemap">网站地图</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>PALE MIST © <span id="year">2026</span> — 保留所有权利</span>
+    <nav class="footer-legal" aria-label="法律信息">
+      <a href="index.html#privacy">隐私政策</a>
+      <a href="index.html#terms">用户协议</a>
+      <a href="index.html#disclaimer">免责声明</a>
+      <a href="index.html#cookies">Cookie 政策</a>
+      <a href="index.html#sitemap">网站地图</a>
+      <span>ARCHIVE / 11 RECORDS</span>
+    </nav>
+  </div>
+</footer>
+
+</div><!-- /pm-wrap -->
+
+<!-- ============ 移动端抽屉 ============ -->
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-mask" data-drawer-close></div>
+  <div class="drawer-panel" role="dialog" aria-label="菜单">
+    <div class="drawer-head">
+      <span>PALE MIST</span>
+      <button class="icon-btn" type="button" data-drawer-close aria-label="关闭">✕</button>
+    </div>
+    <nav class="drawer-links">
+      <a href="works.html">作品档案库</a>
+      <a href="services.html">服务</a>
+      <a href="index.html">首页</a>
+      <a href="index.html#about">关于</a>
+      <a href="index.html#crew">成员</a>
+      <a href="index.html#pipeline">管线</a>
+      <a href="index.html#idea">理念</a>
+      <a href="index.html#finale">同频 · 加入</a>
+    </nav>
+    <div class="lang-switch is-compact" role="group" aria-label="语言 / Language">
+      <button type="button" data-lang-btn="zh" aria-pressed="true">中文</button>
+      <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+    </div>
+    <p class="drawer-foot">薄雾之下，创意生长。</p>
+  </div>
+</div>
+
+<!-- ============ 作品详情面板 ============ -->
+<div class="aw-modal" id="awModal" role="dialog" aria-modal="true" aria-labelledby="awTitle" hidden>
+  <div class="aw-mask" data-aw-close></div>
+  <div class="aw-panel" role="document">
+    <header class="aw-dlg-head">
+      <div>
+        <p class="aw-dlg-kicker" id="awKicker">ARCHIVE · A-000</p>
+        <h2 class="aw-dlg-title" id="awTitle">作品详情</h2>
+      </div>
+      <button class="doc-close" type="button" data-aw-close aria-label="关闭详情">✕</button>
+    </header>
+    <div class="aw-dlg-body" id="awBody" tabindex="0"></div>
+    <footer class="aw-dlg-foot">
+      <span id="awFoot">—</span>
+      <button class="aw-nav-btn" type="button" data-aw-nav="-1">← 上一条</button>
+      <button class="aw-nav-btn" type="button" data-aw-nav="1">下一条 →</button>
+      <button class="btn btn-primary aw-ok" type="button" data-aw-close>关闭档案</button>
+    </footer>
+  </div>
+</div>
+
+<button class="back-top" id="backTop" type="button" aria-label="返回顶部">↑</button>
+
+<script src="i18n.js?v=2"></script>
+<script src="i18n-works.js?v=3"></script>
+<script src="animations.js?v=5"></script>
+<script src="works.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+# Android build outputs
+gen/
+classes/
+classes.dex
+*.apk
+*.aab
+*.ap_
+*.dex
+javac.log
+
+# Signing credentials - NEVER commit these
+*.keystore
+*.jks
+*.p12
+*.pem
+local.properties
+.env
+.env.*
+
+# IDE / OS files
+.idea/
+.gradle/
+.DS_Store
+Thumbs.db
