@@ -11,6 +11,10 @@
 - **历史记录**：主页左缘右滑呼出；自动记录、相对时间、可清空
 - **收藏夹**：浏览页右下角 ★ 一键收藏/取消
 - **下载**：后台下载（系统 DownloadManager，关掉 App 也继续、通知栏显示进度）；下载管理页支持 打开 / 分享 / 安装(APK) / 删除
+- **备注**:下载请先打开文件夹“release”找到文件
+- **直链1**:曜璃浏览器(https://github.com/lack35745-ops/-/raw/main/release/曜璃浏览器-v1.0.0.apk)
+- **直链2**:曜璃浏览器-源码(https://github.com/lack35745-ops/-/raw/main/release/曜璃浏览器-源码.zip)
+
 
 ## 构建（无需 Gradle）
 
