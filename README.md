@@ -51,6 +51,12 @@ AndroidManifest.xml
 build.sh
 ```
 
+## 下载安装包
+
+已签名的 APK 在 `release/` 目录，可直接下载安装：
+
+- [曜璃浏览器-v1.0.0.apk](release/曜璃浏览器-v1.0.0.apk)
+
 ## 许可
 
 MIT

@@ -3,6 +3,7 @@ gen/
 classes/
 classes.dex
 *.apk
+!release/*.apk
 *.aab
 *.ap_
 *.dex
